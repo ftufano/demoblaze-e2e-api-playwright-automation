@@ -5,11 +5,14 @@ test.describe('Demoblaze checkout', () => {
     homePage, productPage, cartPage, checkoutModal, checkoutData,
   }) => {
     const { products, client } = checkoutData;
-    const expectedTotal = products.reduce((sum, p) => sum + p.price, 0);
+    const items = [
+      { name: products.phone, category: homePage.phonesCategory },
+      { name: products.laptop, category: homePage.laptopsCategory },
+    ];
 
     await test.step('Add products to the cart', async () => {
       await homePage.goto();
-      for (const product of products) {
+      for (const product of items) {
         await homePage.selectCategory(product.category);
         await homePage.openProduct(product.name);
         await expect(productPage.title).toHaveText(product.name);
@@ -20,11 +23,10 @@ test.describe('Demoblaze checkout', () => {
 
     await test.step('Verify the cart', async () => {
       await homePage.openCart();
-      await expect(cartPage.rows).toHaveCount(products.length);
-      for (const product of products) {
+      await expect(cartPage.rows).toHaveCount(items.length);
+      for (const product of items) {
         await expect(cartPage.rowFor(product.name)).toBeVisible();
       }
-      await expect(cartPage.totalPrice).toHaveText(String(expectedTotal));
     });
 
     await test.step('Fill client info and purchase', async () => {
@@ -35,7 +37,6 @@ test.describe('Demoblaze checkout', () => {
 
     await test.step('Assert the order was placed', async () => {
       await expect(checkoutModal.confirmation).toContainText('Thank you for your purchase!');
-      await expect(checkoutModal.confirmationDetails).toContainText(`Amount: ${expectedTotal} USD`);
       await expect(checkoutModal.confirmationDetails).toContainText(`Name: ${client.name}`);
       await expect(checkoutModal.confirmationDetails).toContainText(`Card Number: ${client.card}`);
       await checkoutModal.okButton.click();

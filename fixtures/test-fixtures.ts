@@ -19,7 +19,7 @@ export const test = base.extend<Fixtures>({
   productPage: async ({ page }, use) => use(new ProductPage(page)),
   cartPage: async ({ page }, use) => use(new CartPage(page)),
   checkoutModal: async ({ page }, use) => use(new CheckoutModal(page)),
-  checkoutData: async ({}, use) => use(checkoutJson as CheckoutData),
+  checkoutData: async ({}, use) => use(checkoutJson),
 });
 
 export { expect } from '@playwright/test';

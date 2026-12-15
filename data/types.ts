@@ -1,9 +1,3 @@
-export interface Product {
-  category: 'Phones' | 'Laptops' | 'Monitors';
-  name: string;
-  price: number;
-}
-
 export interface Client {
   name: string;
   country: string;
@@ -14,6 +8,9 @@ export interface Client {
 }
 
 export interface CheckoutData {
-  products: Product[];
+  products: {
+    phone: string;
+    laptop: string;
+  };
   client: Client;
 }

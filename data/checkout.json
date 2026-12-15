@@ -1,8 +1,8 @@
 {
-  "products": [
-    { "category": "Phones", "name": "Samsung galaxy s6", "price": 360 },
-    { "category": "Laptops", "name": "Sony vaio i5", "price": 790 }
-  ],
+  "products": {
+    "phone": "Samsung galaxy s6",
+    "laptop": "Sony vaio i5"
+  },
   "client": {
     "name": "John Doe",
     "country": "United States",
