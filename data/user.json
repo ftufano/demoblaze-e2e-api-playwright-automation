@@ -1,0 +1,5 @@
+{
+  "usernamePrefix": "playwright_api_user",
+  "password": "playwright-test-password",
+  "wrongPassword": "playwright-wrong-password"
+}
